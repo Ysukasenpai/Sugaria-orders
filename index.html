@@ -127,6 +127,9 @@ fieldset{border:0;padding:0;margin:0 0 1rem}
 .num-copiar:active{transform:scale(.96)}
 .num-copiar::after{content:'Copiar';font-size:.78rem;background:var(--cacau);color:var(--creme);border-radius:99px;padding:.15rem .6rem}
 .num-copiar.ok::after{content:'Copiado ✓';background:#2E7D32}
+.resumo-total{border-top:2px solid var(--linha);margin-top:.5rem;padding-top:.7rem}
+.total-rotulo{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--cacau-suave)}
+.resumo-total .total{margin:.2rem 0 .6rem}
 .total{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem;margin:1rem 0 .8rem}
 .btn{width:100%;border:0;border-radius:999px;padding:1rem;background:var(--cacau);color:var(--creme);font-weight:700;font-size:1.05rem;cursor:pointer;transition:transform .12s,opacity .2s}
 .btn:active:not(:disabled){transform:scale(.97)}
@@ -191,7 +194,10 @@ footer{background:var(--cacau);color:var(--creme);text-align:center;padding:1.1r
     <section class="cartao">
       <h2>3. O teu pedido</h2>
       <ul id="lista"></ul>
-      <div class="total"><span id="resumoTxt"></span><span id="totalCarrinho"></span></div>
+      <div class="resumo-total">
+        <div class="total-rotulo">Total</div>
+        <div class="total"><span id="resumoTxt"></span><span id="totalCarrinho"></span></div>
+      </div>
       <p class="nota">Podes montar várias caixas, do mesmo tamanho ou de tamanhos diferentes.</p>
     </section>
 
@@ -512,7 +518,7 @@ function render() {
       <div class="item-dir"><b>${euros(b.preco)}</b><br>
         <button type="button" data-a="rep" data-i="${i}">Repetir</button><button type="button" data-a="rem" data-i="${i}">Remover</button></div>
     </li>`).join('') : '<li class="nota">Ainda não adicionaste nenhuma caixa.</li>';
-  $('#resumoTxt').textContent = n ? `${pl(n, 'caixa', 'caixas')} · ${resumoUnidades()}` : 'Total';
+  $('#resumoTxt').textContent = n ? `${pl(n, 'caixa', 'caixas')} · ${resumoUnidades()}` : 'Ainda sem caixas';
   $('#totalCarrinho').textContent = euros(totalPedido());
   $('#total').textContent = euros(totalPedido());
 
